@@ -1,0 +1,45 @@
+{
+    "name": "zephyrus-framework/framework",
+    "description": "Application template for the Zephyrus PHP framework — Docker-ready with controllers, Latte views, database, sessions, and mailer preconfigured.",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "David Tucker",
+            "email": "david.tucker@ophelios.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.4",
+        "zephyrus-framework/core": "@dev",
+        "ext-pdo": "*",
+        "ext-intl": "*",
+        "ext-sodium": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "symfony/var-dumper": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\Controllers\\": "app/Controllers",
+            "App\\Models\\": "app/Models"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit --stderr"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "repositories": [{
+        "name": "local-core",
+        "type": "path",
+        "url": "../zephyrus-core",
+        "options": {
+            "symlink": true
+        }
+    }]
+}

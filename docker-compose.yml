@@ -1,0 +1,43 @@
+services:
+    webserver:
+        build:
+            context: "./docker/services/php"
+        container_name: "zephyrus_webserver"
+        restart: "always"
+        ports:
+            - "80:80"
+            - "443:443"
+            - "1080:1080"
+        links:
+            - database
+        volumes:
+            - ./:/var/www/html
+            - ../zephyrus-core:/var/www/zephyrus-core
+            - ../zephyrus2:/var/www/zephyrus2
+
+    vite:
+        image: "oven/bun:1"
+        container_name: "zephyrus_vite"
+        working_dir: "/var/www/html"
+        command: sh -c "bun install && bun run dev"
+        restart: "always"
+        ports:
+            - "5173:5173"
+        volumes:
+            - ./:/var/www/html
+        depends_on:
+            - webserver
+
+    database:
+        build:
+            context: "./docker/services/postgres"
+        container_name: ${DB_HOST}
+        restart: "always"
+        ports:
+            - "5432:5432"
+        volumes:
+            - ./sql/init.sql:/docker-entrypoint-initdb.d/1-init.sql
+        environment:
+            POSTGRES_DB: ${DB_NAME}
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
