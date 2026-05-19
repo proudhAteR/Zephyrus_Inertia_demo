@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Models\Services\HomeService;
 use Zephyrus\Controller\Controller;
 use Zephyrus\Core\Config\Configuration;
 use Zephyrus\Core\Config\DatabaseConfig;
@@ -31,19 +32,9 @@ final class HomeController extends Controller
     }
 
     #[Get('/inertia')]
-    public function inertiaDemo(): Response
+    public function demo(): Response
     {
-        return $this->inertia('Home', [
-            'title' => 'Zephyrus x Inertia',
-            'message' => 'Vue is mounted from app/Views/Pages/Home.vue',
-            'phpVersion' => PHP_VERSION,
-            'features' => [
-                'Initial HTML shell',
-                'data-page payload',
-                'Vue component resolution',
-                'PHP props rendered in Vue',
-            ],
-        ]);
+        return $this->inertia('Home', HomeService::page());
     }
 
     /**
